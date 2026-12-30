@@ -60,16 +60,28 @@ trade-off (Blau & Michaeli, CVPR 2018).
 ![Track A RAPS](figures/fig4_trackA_raps.jpg)
 ![Track B comparison](figures/fig5_trackB_comparison.jpg)
 
-## Data
+## Data source and scope
 
-Source: [Lumbar Spinal MRI Dataset on Kaggle](https://www.kaggle.com/datasets/abdullahkhan70/lumbar-spinal-mri-dataset).
-The data is **not** redistributed here. Download it and place the DICOM (`.ima`) slices as:
+The source files match the lumbar subset of [Brain MRI Dataset for Tumor Detection and Analysis, version 33](https://www.kaggle.com/datasets/sudipde25/mri-dataset-for-detection-and-analysis/versions/33), distributed on Kaggle by Sudo (`sudipde25`, dataset 7572424). Despite its title, the archive includes lumbar spine examinations.
+
+Within `MRI_Dataset/`, select DICOM files with the `.ima` extension that meet **both** criteria:
+
+- The examination folder immediately below the numbered folder starts with `L-SPINE`.
+- The path contains `T2_TSE_SAG`.
+
+The sequence criterion alone also selects 375 files from other body regions. Applying both criteria yields 6,206 files, including 45 with `POSDISP` series prefixes. Their CRC32 checksums and uncompressed sizes match the project index. The source images were acquired at 1.5 T. The degraded inputs are simulations derived from magnitude images. No paired 0.5 T acquisitions were used.
+
+The results above describe the original project. The later independent Track B analysis removed 215 duplicate development slices, grouped images by examination, trained with three random seeds and evaluated 46 stripe frequencies. Those results are separate from the tables above.
+
+The source DICOM files are excluded from this repository. For the original preprocessing script, place files directly in the following folders, preserving the development/test separation and using unique filenames within each folder:
 
 ```
 raw_1_5T/
-  train_val/   *.ima
-  test/        *.ima
+  train_val/   *.ima   (4,826 files before deduplication)
+  test/        *.ima   (1,380 files)
 ```
+
+The archive alone does not specify the historical file assignments or noise draws. For a new split, keep all slices from the same examination together and record the file assignments and generated pairs.
 
 ## Usage
 
